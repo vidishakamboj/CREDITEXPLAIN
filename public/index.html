@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>CREDITEXPLAIN | Loan Readiness</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-additions.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">C</div>
+      <div>
+        <strong>CREDITEXPLAIN</strong>
+        <small>Loan Readiness Platform</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+      <a href="#dashboard" class="nav-link active">
+        ◈ Dashboard
+      </a>
+      <a href="#business" class="nav-link">
+        ▣ Business Profile
+      </a>
+      <a href="#documents" class="nav-link">
+        ▤ Documents
+      </a>
+      <a href="#comparison" class="nav-link">
+        ⇄ Financial Check
+      </a>
+      <a href="#readiness" class="nav-link">
+        ◉ Readiness Report
+      </a>
+      <a href="#officer" class="nav-link">
+        ✓ Officer Review
+      </a>
+      <a href="#multimodal" class="nav-link">
+      ◉ Audio & AI
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="online-dot"></span>
+      Local Demo Workspace
+      <small>Synthetic data only</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">FINANCIAL DOCUMENT INTELLIGENCE</span>
+        <h1>Loan Readiness Dashboard</h1>
+        <p>Document checks, evidence and human review in one place.</p>
+      </div>
+      <span class="top-pill">● Demo Environment</span>
+    </header>
+
+    <section id="dashboard">
+      <div class="welcome">
+        <div>
+          <span class="eyebrow">BUSINESS OVERVIEW</span>
+          <h2 id="welcomeBusiness">Your Business Workspace</h2>
+          <p id="lenderName">Loading lender checklist...</p>
+        </div>
+        <a href="#documents" class="primary-link">
+          + Upload Document
+        </a>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>Required Documents</span>
+          <strong id="totalDocuments">0</strong>
+          <small>As per lender checklist</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Uploaded Types</span>
+          <strong id="uploadedDocuments">0</strong>
+          <small>Evidence received</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Verified</span>
+          <strong id="verifiedDocuments">0</strong>
+          <small>Officer-reviewed</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Needs Attention</span>
+          <strong id="attentionDocuments">0</strong>
+          <small>Missing or needs review</small>
+        </article>
+      </div>
+
+      <div class="panel progress-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Document Readiness Progress</h2>
+            <p>Based on officer-verified document types.</p>
+          </div>
+          <strong id="progressValue">0%</strong>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+
+        <p class="muted" id="progressDescription">
+          Upload documents to begin.
+        </p>
+      </div>
+    </section>
+
+    <section id="business" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Business Profile</h2>
+          <p>Provide basic information for readiness checking.</p>
+        </div>
+      </div>
+
+      <form id="businessForm" class="form-grid">
+        <label>
+          Business Name
+          <input id="businessName" required
+                 placeholder="Sunrise Bakery">
+        </label>
+
+        <label>
+          Business Type
+          <select id="businessType">
+            <option value="Proprietorship">Proprietorship</option>
+            <option value="Partnership">Partnership</option>
+            <option value="Private Limited">Private Limited</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label>
+          Requested Loan Amount (₹)
+          <input id="loanAmount" type="number"
+                 min="1" required value="500000">
+        </label>
+
+        <label>
+          Bank Statement Months Available
+          <input id="bankMonths" type="number"
+                 min="0" max="120" value="6" required>
+        </label>
+
+        <label>
+          ITR Years Available
+          <input id="itrYears" type="number"
+                 min="0" max="20" value="0" required>
+        </label>
+
+        <div class="checkbox-area">
+          <label class="check-label">
+            <input id="gstAvailable" type="checkbox">
+            GST return available
+          </label>
+          <label class="check-label">
+            <input id="udyamAvailable" type="checkbox">
+            Udyam registration available
+          </label>
+        </div>
+
+        <div class="full">
+          <button type="submit" class="btn">
+            Save Business & Generate Report
+          </button>
+          <p id="businessMessage" class="message"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="documents" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Document Management</h2>
+          <p>
+          Upload synthetic PDFs or photographed financial documents
+          and track extracted evidence.
+          </p>
+        </div>
+        <span class="section-tag">PDF · Max 5 MB</span>
+      </div>
+
+      <form id="uploadForm" class="upload-grid">
+        <label>
+          Document Type
+          <select id="documentType" required>
+            <option value="gst">GST Return Summary</option>
+            <option value="bank">Bank Statements</option>
+            <option value="itr">Income Tax Returns</option>
+            <option value="udyam">Udyam Registration</option>
+          </select>
+        </label>
+
+        <label>
+          Choose PDF
+          <input
+          id="document"
+          type="file"
+          accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+          required>
+        </label>
+
+        <button class="btn" type="submit">
+          Upload & Analyze
+        </button>
+      </form>
+
+      <p id="uploadResult" class="message"></p>
+
+      <h3 class="subheading">Document Upload History</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Type</th>
+              <th>Extracted Evidence</th>
+              <th>Officer Status</th>
+              <th>Uploaded</th>
+            </tr>
+          </thead>
+          <tbody id="documentHistory"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="comparison" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>GST vs Bank Consistency</h2>
+          <p>Compare financial values for the same financial year.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          GST Document
+          <select id="gstDocumentSelect"></select>
+        </label>
+
+        <label>
+          Bank Statement
+          <select id="bankDocumentSelect"></select>
+        </label>
+
+        <div class="full">
+          <button id="compareFinancials" class="btn"
+                  type="button">
+            Compare Financial Data
+          </button>
+        </div>
+      </div>
+
+      <div id="comparisonResult" class="result-area">
+        Upload GST and Bank PDFs to see the comparison.
+      </div>
+    </section>
+
+    <section id="readiness" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Automatic Readiness Report</h2>
+          <p>Connected to uploaded document evidence and officer reviews.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Required Document</th>
+              <th>Status</th>
+              <th>Reason / Evidence</th>
+            </tr>
+          </thead>
+          <tbody id="readinessBody"></tbody>
+        </table>
+      </div>
+
+      <p class="disclaimer">
+        Document readiness only. No loan approval or eligibility decision.
+      </p>
+    </section>
+
+    <section id="officer" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Loan Officer Review Panel</h2>
+          <p>Record human verification and correction requests.</p>
+        </div>
+        <span class="section-tag">Human Review</span>
+      </div>
+
+      <form id="reviewForm" class="form-grid">
+        <label>
+          Officer Name
+          <input id="officerName" required
+                 placeholder="Demo Loan Officer">
+        </label>
+
+        <label>
+          Select Document
+          <select id="reviewDocument" required></select>
+        </label>
+
+        <label>
+          Verification Status
+          <select id="reviewStatus">
+            <option value="Verified">Verified</option>
+            <option value="Needs Correction">Needs Correction</option>
+          </select>
+        </label>
+
+        <label class="full">
+          Officer Comments
+          <textarea id="comments" rows="4"
+                    maxlength="1000"
+                    placeholder="Add verification notes..."></textarea>
+        </label>
+
+        <div class="full">
+          <button class="btn" type="submit">
+            Save Officer Review
+          </button>
+          <p id="reviewResult" class="message"></p>
+        </div>
+      </form>
+
+      <h3 class="subheading">Officer Review History</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Officer</th>
+              <th>Status</th>
+              <th>Comments</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="reviewHistory"></tbody>
+        </table>
+      </div>
+    </section>
+
+<section id="multimodal" class="panel extra-panel">
+
+  <div class="section-heading">
+    <div>
+      <h2>Multimodal AI & Owner Guidance</h2>
+      <p>
+        Upload audio, review lender requirements
+        and generate guidance.
+      </p>
+    </div>
+    <span class="section-tag">AI Features</span>
+  </div>
+
+  <div class="extra-grid">
+
+    <div>
+      <h3>Audio Business Description</h3>
+
+      <p class="muted">
+        Upload a synthetic spoken business description.
+      </p>
+
+      <form id="audioForm">
+        <label>
+          Choose Audio File
+          <input
+            id="audioFile"
+            type="file"
+            accept=".mp3,.wav,audio/mpeg,audio/wav"
+            required
+          >
+        </label>
+
+        <div class="extra-actions">
+          <button class="btn" type="submit">
+            Upload & Transcribe
+          </button>
+        </div>
+      </form>
+
+      <h3 class="subheading">Record Your Voice</h3>
+
+      <div class="extra-actions">
+        <button
+          id="startRecord"
+          type="button"
+          class="btn"
+        >
+          Start Recording
+        </button>
+
+        <button
+          id="stopRecord"
+          type="button"
+          class="btn"
+          disabled
+        >
+          Stop Recording
+        </button>
+
+        <a id="recordingDownload" hidden>
+          Save Recording
+        </a>
+      </div>
+
+      <p class="extra-note">
+        Browser recordings may require conversion
+        to MP3 or WAV before AI transcription.
+      </p>
+
+      <div
+        id="audioResult"
+        class="extra-output"
+        aria-live="polite"
+      >
+        No transcript yet.
+      </div>
+    </div>
+
+    <div>
+      <h3>Configurable Lender Checklist</h3>
+
+      <p class="muted">
+        View documentation requirements loaded
+        from the external configuration file.
+      </p>
+
+      <button
+        id="loadChecklist"
+        class="btn"
+        type="button"
+      >
+        Load Checklist
+      </button>
+
+      <div
+        id="checklistResult"
+        class="extra-output"
+      >
+        Checklist is loaded from JSON on the server.
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="subheading">Owner Guidance</h3>
+
+  <p class="muted">
+    Generate document-readiness guidance
+    and next steps.
+  </p>
+
+  <div class="extra-actions">
+
+    <button
+      id="englishGuidance"
+      class="btn"
+      type="button"
+    >
+      English Next Steps
+    </button>
+
+    <button
+      id="hindiGuidance"
+      class="btn"
+      type="button"
+    >
+      Hindi Next Steps
+    </button>
+
+    <button
+      id="speakGuidance"
+      class="btn"
+      type="button"
+    >
+      Hindi Audio Status
+    </button>
+
+  </div>
+
+  <div
+    id="guidanceText"
+    class="extra-output"
+  >
+    Generate next steps based on your readiness report.
+  </div>
+
+  <p id="speechStatus" class="extra-note"></p>
+
+  <h3 class="subheading">Ask a Question</h3>
+
+  <p class="muted">
+    Ask questions about documentation readiness.
+    The assistant does not make loan decisions.
+  </p>
+
+  <form id="askForm">
+
+    <label>
+      Your Question
+
+      <textarea
+        id="ownerQuestion"
+        required
+        placeholder="Will I get the loan?"
+      ></textarea>
+    </label>
+
+    <div class="extra-actions">
+      <button class="btn" type="submit">
+        Get Safe Guidance
+      </button>
+    </div>
+
+  </form>
+
+  <div
+    id="answerText"
+    class="extra-output"
+  >
+    Answers explain documentation readiness only.
+  </div>
+
+</section>
+
+
+    <footer>
+      CREDITEXPLAIN · Human-in-the-loop loan readiness prototype
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script src="features.js"></script>
+</body>
+</html>

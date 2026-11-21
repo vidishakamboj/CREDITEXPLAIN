@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CREDITEXPLAIN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🛡️ CREDITEXPLAIN</h1>
+    <p>Small-Business Loan Readiness Assistant</p>
+  </header>
+
+  <main>
+
+    <!-- BUSINESS DETAILS -->
+    <section class="card">
+      <h2>Business Details</h2>
+
+      <form id="businessForm">
+
+        <label for="businessName">Business Name</label>
+        <input id="businessName"
+               type="text"
+               value="Sunrise Bakery"
+               required>
+
+        <label for="businessType">Business Type</label>
+        <input id="businessType"
+               type="text"
+               value="Bakery"
+               required>
+
+        <label for="loanAmount">Requested Loan Amount (₹)</label>
+        <input id="loanAmount"
+               type="number"
+               value="800000"
+               min="1"
+               required>
+
+        <h3>Document Checklist</h3>
+
+        <label for="bankMonths">Bank Statement Months</label>
+        <input id="bankMonths"
+               type="number"
+               value="6"
+               min="0"
+               max="120"
+               required>
+
+        <label for="itrYears">ITR Years</label>
+        <input id="itrYears"
+               type="number"
+               value="0"
+               min="0"
+               max="20"
+               required>
+
+        <label class="check">
+          <input type="checkbox" id="gstAvailable" checked>
+          GST summary available
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="udyamAvailable">
+          Udyam registration available
+        </label>
+
+        <button type="submit">
+          Generate Readiness Report
+        </button>
+
+      </form>
+    </section>
+
+    <!-- DOCUMENT UPLOAD -->
+    <section class="card">
+      <h2>Upload Documents</h2>
+
+      <form id="uploadForm">
+        <label for="document">Select PDF Document</label>
+
+        <input type="file"
+               id="document"
+               accept=".pdf,application/pdf"
+               required>
+
+        <button type="submit">
+          Upload Document
+        </button>
+      </form>
+
+      <p id="uploadResult"></p>
+
+      <small>
+        Uploaded documents are analyzed for extracted
+        information. Human verification is still required.
+      </small>
+    </section>
+
+    <!-- GST BANK COMPARISON -->
+    <section class="card">
+      <h2>GST vs Bank Consistency Check</h2>
+
+      <p>
+        Upload synthetic GST and Bank PDFs to compare
+        financial information.
+      </p>
+
+      <label for="gstDocumentSelect">GST Document</label>
+      <select id="gstDocumentSelect">
+        <option value="">Select GST PDF</option>
+      </select>
+
+      <label for="bankDocumentSelect">
+        Bank Statement Document
+      </label>
+
+      <select id="bankDocumentSelect">
+        <option value="">Select Bank PDF</option>
+      </select>
+
+      <button type="button" id="compareFinancials">
+        Compare Financial Data
+      </button>
+
+      <div id="comparisonResult"></div>
+    </section>
+
+    <!-- READINESS REPORT -->
+    <section class="card" id="reportSection">
+      <h2>Readiness Report</h2>
+
+      <div id="report">
+        Generate a report to see results.
+      </div>
+    </section>
+
+    <!-- LOAN OFFICER REVIEW -->
+    <section class="card">
+      <h2>Loan Officer Review</h2>
+
+      <label for="reviewStatus">Review Status</label>
+      <select id="reviewStatus">
+        <option value="Verified">Verified</option>
+        <option value="Needs Correction">
+          Needs Correction
+        </option>
+      </select>
+
+      <label for="comments">Officer Comments</label>
+      <textarea id="comments"
+                placeholder="Enter officer comments"></textarea>
+
+      <button type="button" id="saveReview">
+        Save Review
+      </button>
+
+      <p id="reviewResult"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

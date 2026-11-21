@@ -1,0 +1,24 @@
+{
+  "lender": "Demo Small Business Lender",
+  "requiredDocuments": [
+    {
+      "id": "gst",
+      "name": "GST Return Summary"
+    },
+    {
+      "id": "bank",
+      "name": "Bank Statements",
+      "requiredMonths": 12
+    },
+    {
+      "id": "itr",
+      "name": "Income Tax Returns",
+      "requiredYears": 2
+    },
+    {
+      "id": "udyam",
+      "name": "Udyam Registration"
+    }
+  ],
+  "turnoverThreshold": 0.2
+}
