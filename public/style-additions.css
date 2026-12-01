@@ -1,50 +1,478 @@
 
+/* =========================================
+   CREDITEXPLAIN
+   ADDITIONAL AI & MULTIMODAL STYLES
+========================================= */
+
+/* =========================================
+   AUDIO AND AI WORKSPACE
+========================================= */
+
 .extra-panel {
-  margin-top: 22px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 24px;
 }
+
+/* =========================================
+   AUDIO AND CHECKLIST GRID
+========================================= */
 
 .extra-grid {
   display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 28px;
 }
 
-.extra-panel textarea {
-  width: 100%;
-  min-height: 95px;
-  padding: 12px;
-  border: 1px solid #d6ddeb;
-  border-radius: 8px;
+.extra-grid > div {
+  min-width: 0;
+  background: #fafbff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.extra-grid h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.extra-grid .subheading {
+  margin-top: 26px;
+}
+
+/* =========================================
+   AUDIO UPLOAD FORM
+========================================= */
+
+#audioForm {
+  margin-top: 18px;
 }
 
 .extra-panel input[type="file"] {
+  width: 100%;
   max-width: 100%;
+  min-height: 46px;
+  background: var(--white);
+  border: 1px solid #d9e1ee;
+  border-radius: 9px;
+  padding: 9px;
+  cursor: pointer;
 }
 
-.extra-output {
-  white-space: pre-wrap;
-  line-height: 1.6;
-  background: #f5f7fd;
-  border-radius: 10px;
-  padding: 16px;
-  margin-top: 12px;
-  overflow-wrap: anywhere;
+.extra-panel input[type="file"]::file-selector-button {
+  background: var(--blue-light);
+  color: var(--blue);
+  border: none;
+  padding: 8px 11px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
 }
+
+/* =========================================
+   AI ACTION BUTTONS
+========================================= */
 
 .extra-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  margin-bottom: 16px;
 }
 
-.extra-actions button {
-  cursor: pointer;
+.extra-actions .btn {
+  min-height: 44px;
+  white-space: normal;
 }
+
+.extra-actions .btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MICROPHONE RECORDING BUTTONS
+========================================= */
+
+#startRecord {
+  background: var(--blue);
+}
+
+#startRecord:hover:not(:disabled) {
+  background: var(--blue-dark);
+}
+
+#stopRecord {
+  background: #c44545;
+}
+
+#stopRecord:hover:not(:disabled) {
+  background: #a92f2f;
+}
+
+#startRecord:disabled,
+#stopRecord:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RECORDING DOWNLOAD LINK
+========================================= */
+
+#recordingDownload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  background: var(--blue-light);
+  color: var(--blue);
+  border: 1px solid #d6dfff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+#recordingDownload:hover {
+  background: #dfe6ff;
+  text-decoration: none;
+}
+
+#recordingDownload[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   AUDIO PLAYBACK
+========================================= */
+
+#recordingPreview {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 48px;
+  margin-top: 18px;
+  border-radius: 10px;
+}
+
+#recordingPreview[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   AI OUTPUT CONTAINERS
+========================================= */
+
+.extra-output {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 85px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.8;
+  background: #f5f7fd;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  padding: 19px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+/* =========================================
+   AUDIO TRANSCRIPTION OUTPUT
+========================================= */
+
+#audioResult {
+  min-height: 110px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+/* =========================================
+   LENDER CHECKLIST OUTPUT
+========================================= */
+
+#checklistResult {
+  min-height: 150px;
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+#loadChecklist {
+  margin-top: 14px;
+}
+
+/* =========================================
+   OWNER GUIDANCE SECTION
+========================================= */
+
+#guidanceText {
+  min-height: 130px;
+  background: #f5f7fd;
+  line-height: 1.9;
+}
+
+#guidanceText[lang="hi-IN"],
+#guidanceText[lang="hi"] {
+  font-family:
+    "Nirmala UI",
+    "Mangal",
+    "Segoe UI",
+    sans-serif;
+  font-size: 15px;
+  line-height: 2;
+}
+
+/* =========================================
+   GUIDANCE BUTTONS
+========================================= */
+
+#englishGuidance,
+#hindiGuidance {
+  background: var(--blue);
+}
+
+#englishGuidance:hover:not(:disabled),
+#hindiGuidance:hover:not(:disabled) {
+  background: var(--blue-dark);
+}
+
+/* =========================================
+   HINDI AUDIO BUTTON
+========================================= */
+
+#speakGuidance {
+  background: #16845a;
+}
+
+#speakGuidance:hover:not(:disabled) {
+  background: #106b48;
+}
+
+/* =========================================
+   STOP AUDIO BUTTON
+========================================= */
+
+#stopGuidance {
+  background: #e9edf5;
+  color: var(--text);
+  border: 1px solid #d6deeb;
+}
+
+#stopGuidance:hover:not(:disabled) {
+  background: #dce3ef;
+}
+
+/* =========================================
+   SPEECH STATUS
+========================================= */
+
+#speechStatus {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+#speechStatus:empty {
+  display: none;
+}
+
+/* =========================================
+   SAFE QUESTION ANSWERING
+========================================= */
+
+#askForm {
+  margin-top: 18px;
+}
+
+.extra-panel textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 120px;
+  padding: 14px;
+  border: 1px solid #d6ddeb;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.extra-panel textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #3458e817;
+}
+
+.extra-panel textarea::placeholder {
+  color: #95a0b4;
+}
+
+#answerText {
+  min-height: 110px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   INFORMATION AND SAFETY NOTES
+========================================= */
 
 .extra-note {
   color: #61708b;
-  font-size: 13px;
-  margin: 10px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+.extra-panel .muted {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* =========================================
+   SECTION SEPARATION
+========================================= */
+
+.extra-panel > .subheading {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 18px;
+  color: var(--text);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.extra-panel button:focus-visible,
+.extra-panel a:focus-visible {
+  outline: 3px solid #8da2ff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   OUTPUT SCROLLBAR
+========================================= */
+
+.extra-output::-webkit-scrollbar {
+  width: 6px;
+}
+
+.extra-output::-webkit-scrollbar-thumb {
+  background: #c6d0e4;
+  border-radius: 10px;
+}
+
+.extra-output::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .extra-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .extra-grid > div {
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 750px) {
+
+  .extra-panel {
+    margin-top: 0;
+  }
+
+  .extra-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .extra-grid > div {
+    padding: 16px;
+  }
+
+  .extra-actions {
+    gap: 9px;
+  }
+
+  .extra-actions .btn {
+    flex: 1 1 140px;
+  }
+
+  .extra-output {
+    padding: 15px;
+    font-size: 13px;
+  }
+
+  .extra-panel textarea {
+    min-height: 110px;
+  }
+
+  #guidanceText[lang="hi-IN"] {
+    font-size: 14px;
+  }
+
+  #recordingDownload {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .extra-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .extra-grid > div {
+    padding: 13px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION SUPPORT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .extra-panel *,
+  .extra-panel *::before,
+  .extra-panel *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

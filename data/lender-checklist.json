@@ -1,24 +1,117 @@
+
 {
   "lender": "Demo Small Business Lender",
+  "checklistVersion": "1.0",
+  "currency": "INR",
+  "purpose": "Small Business Loan Documentation Readiness",
+  "demoMode": true,
+
   "requiredDocuments": [
     {
       "id": "gst",
-      "name": "GST Return Summary"
+      "name": "GST Return Summary",
+      "required": true,
+      "description": "GST return summary containing annual business turnover and financial year.",
+      "requiredFields": [
+        "annualTurnover",
+        "financialYear"
+      ],
+      "acceptedFormats": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "humanVerificationRequired": true
     },
     {
       "id": "bank",
       "name": "Bank Statements",
-      "requiredMonths": 12
+      "required": true,
+      "requiredMonths": 12,
+      "description": "Bank statements containing annual bank credits and statement coverage.",
+      "requiredFields": [
+        "annualBankCredits",
+        "financialYear",
+        "monthsCovered"
+      ],
+      "acceptedFormats": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "humanVerificationRequired": true
     },
     {
       "id": "itr",
       "name": "Income Tax Returns",
-      "requiredYears": 2
+      "required": true,
+      "requiredYears": 2,
+      "description": "Income tax returns covering the required number of years.",
+      "requiredFields": [
+        "yearsCovered"
+      ],
+      "acceptedFormats": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "humanVerificationRequired": true
     },
     {
       "id": "udyam",
-      "name": "Udyam Registration"
+      "name": "Udyam Registration",
+      "required": true,
+      "description": "Udyam registration document submitted for manual verification.",
+      "requiredFields": [],
+      "acceptedFormats": [
+        "PDF",
+        "JPG",
+        "JPEG",
+        "PNG"
+      ],
+      "humanVerificationRequired": true
     }
   ],
-  "turnoverThreshold": 0.2
+
+  "turnoverThreshold": 0.2,
+
+  "financialComparison": {
+    "enabled": true,
+    "requireMatchingFinancialYear": true,
+    "requireHumanReview": true,
+    "referenceAmount": "annualTurnover"
+  },
+
+  "documentStatuses": [
+    "Present",
+    "Missing",
+    "Inconsistent",
+    "Needs Review"
+  ],
+
+  "officerReviewStatuses": [
+    "Verified",
+    "Needs Correction"
+  ],
+
+  "supportedLanguages": [
+    "English",
+    "Hindi"
+  ],
+
+  "safetyPolicy": {
+    "syntheticDocumentsOnly": true,
+    "loanApprovalDecision": false,
+    "loanEligibilityDecision": false,
+    "interestRateRecommendation": false,
+    "creditScorePrediction": false,
+    "legalAdvice": false,
+    "taxAdvice": false,
+    "humanReviewRequired": true
+  },
+
+  "disclaimer": "This is a demonstration checklist for document readiness assessment only. It does not determine loan approval, rejection or eligibility. All extracted information requires human verification."
 }
